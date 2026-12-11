@@ -10,7 +10,7 @@ export default function ClientDetail() {
   const router = useRouter();
   const [off, setOff] = useState(0);
   const { data: d, error } = useData<any>("client", { client, offset: off }, !!client);
-  useEffect(() => setOff(0), [client]);
+  useEffect(() => { setOff(0); }, [client]);
 
   if (!client)
     return (

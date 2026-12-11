@@ -39,7 +39,7 @@ export default function Shell({ children }: { children: ReactNode }) {
     setToday(new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" }));
     fetch("/api/dashboard?view=options").then((r) => r.json()).then(setOpts).catch(() => {});
   }, []);
-  useEffect(() => setMenu(false), [path]);
+  useEffect(() => { setMenu(false); }, [path]);
 
   const askAI = (q: string) => { setPendingQ(q); setAiOpen(true); };
   const apply = (a: Action) => {

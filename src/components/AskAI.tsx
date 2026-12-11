@@ -27,7 +27,7 @@ export default function AskAI() {
   const sid = useRef(Math.random().toString(36).slice(2));
   const end = useRef<HTMLDivElement>(null);
 
-  useEffect(() => end.current?.scrollIntoView({ behavior: "smooth" }), [msgs]);
+  useEffect(() => { end.current?.scrollIntoView({ behavior: "smooth" }); }, [msgs]);
   useEffect(() => { if (pendingQ && !busy) { clearPending(); send(pendingQ); } }, [pendingQ]); // eslint-disable-line
 
   const patch = (fn: (m: Msg) => Msg) => setMsgs((p) => { const c = [...p]; c[c.length - 1] = fn(c[c.length - 1]); return c; });
